@@ -27,12 +27,13 @@ Sitio estático en español para **pearmacservices**, con estética tipo Apple: 
 
 - `index.html`: portada. Hero, menú con los dos servicios, sección de proceso y formulario de consulta general (`data-subject="Consulta general pearmacservices"`).
 - `pear-os.html`: destino para volver a usar MacBooks descontinuadas mediante Pear OS (antes `index.html`). Carrusel, beneficios, compatibilidad, proceso, precio, FAQ y contacto. Asunto del formulario: `Reactivación de MacBook descontinuada con Pear OS`.
-- `dispositivos-inteligentes.html`: destino de configuración de altavoces, pantallas, luces, enchufes y sensores con Alexa o Google Home (antes `alexa.html`). Incluye precio desde $250 MXN/hora. Asunto: `Configuración de dispositivos inteligentes`.
+- `dispositivos-inteligentes.html`: destino de configuración de altavoces, pantallas, luces, enchufes y sensores con Alexa o Google Home (antes `alexa.html`). Incluye la configuración inicial de Alexa (cuenta, altavoz y app) y precio desde $250 MXN/hora. Asunto: `Configuración de dispositivos inteligentes`.
 - `styles.css`: estilos compartidos por las tres páginas; variables CSS en `:root`, media queries a 1024px, 860px y 560px.
 - `script.js`: JavaScript vanilla compartido; menú móvil, formulario `mailto:`, carrusel y navegación entre secciones.
 - `macbook-air.jpg`: foto principal del carrusel en `pear-os.html` (`width="1600" height="2400"`).
 - `assets/pear-desktop.webp`, `assets/pear-welcome.webp`, `assets/pear-appstore.webp`: capturas de Pear OS usadas en el carrusel.
 - `styles.tmp`: resto de edición con reglas del carrusel ya incorporadas en `styles.css`; no está referenciado por el HTML.
+- `branding/`: propuesta de uniforme. `polo-pearmacservices.html` y su `.png` (2000x1400) muestran frente y espalda de un polo grafito con logo mostaza; editable y exportable con Chrome headless.
 - `social/`: piezas promocionales para redes sin precios. Cada servicio tiene versiones cuadrada (`*-square.html`, 1080x1080) e historia/reel (`*-story.html`, 1080x1920), editables, con su `.png` exportado con Chrome headless (`--headless=new --window-size=W,H --force-device-scale-factor=1 --screenshot=...`). La landing conserva los precios.
 
 ## Precios

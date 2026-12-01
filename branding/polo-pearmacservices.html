@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Polo técnico · pearmacservices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 2000px; height: 1400px; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #1d1d1f;
+      background:
+        radial-gradient(1100px 900px at 94% 4%, rgba(0,113,227,0.16), transparent 60%),
+        radial-gradient(1000px 800px at 0% 100%, rgba(0,113,227,0.10), transparent 60%),
+        linear-gradient(150deg, #eef1f5 0%, #f7f8fa 45%, #ffffff 100%);
+      padding: 40px;
+      overflow: hidden;
+    }
+    .panel {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 52px;
+      box-shadow: 0 30px 90px rgba(15, 23, 42, 0.12);
+      padding: 60px 80px 48px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .panel::after {
+      content: "";
+      position: absolute;
+      right: -220px; top: -220px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,113,227,0.10), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 2;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-icon {
+      width: 60px; height: 60px; display: grid; place-items: center;
+      background: #f2b931; color: #1d1d1f; border-radius: 17px;
+    }
+    .brand-icon svg { width: 36px; height: 36px; }
+        .brand-text strong { display: flex; flex-direction: column; font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
+        .brand-text strong .brand-sub { color: #0071e3; font-size: 0.82em; font-weight: 500; }
+    .brand-text small { display: block; font-size: 14px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #6e6e73; margin-top: 4px; }
+    .tag {
+      font-size: 20px; font-weight: 600; color: #0071e3;
+      background: rgba(0,113,227,0.10);
+      padding: 14px 28px; border-radius: 999px;
+    }
+    .heading { margin-top: 34px; position: relative; z-index: 2; }
+    h1 {
+      font-size: 62px; line-height: 1; font-weight: 800;
+      letter-spacing: -0.045em; margin-bottom: 14px;
+    }
+    h1 em { font-style: normal; color: #0071e3; }
+    .intro { font-size: 25px; line-height: 1.4; color: #6e6e73; max-width: 1000px; }
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 110px;
+      position: relative;
+      z-index: 2;
+      padding: 10px 0 0;
+    }
+    .shirt { display: flex; flex-direction: column; align-items: center; }
+    .garment { position: relative; }
+    .garment::before {
+      content: "";
+      position: absolute;
+      left: 50%; bottom: 4px;
+      width: 76%; height: 46px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(15,23,42,0.22), transparent 70%);
+      filter: blur(4px);
+      z-index: 0;
+    }
+    .garment svg { width: 620px; height: auto; position: relative; z-index: 1; }
+    figcaption {
+      margin-top: 26px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 19px; font-weight: 600; color: #3a3a3c;
+      letter-spacing: -0.01em;
+    }
+    figcaption .dot { width: 9px; height: 9px; border-radius: 50%; background: #f2b931; }
+    .specs {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 30px; margin-top: 10px;
+      border-top: 1px solid #e6e7ea;
+      position: relative; z-index: 2;
+    }
+    .swatches { display: flex; gap: 34px; }
+    .swatches span { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; color: #1d1d1f; }
+    .swatches i { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+    .spec-note { font-size: 17px; color: #6e6e73; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="pear" viewBox="0 0 24 24">
+        <path d="M12 20.5c-3.5 0-6.5-3.2-6.5-7.8 0-4.1 2.4-6.7 5.2-6.7 1.4 0 2.4.5 3.1 1 .7-.5 1.8-1 3.1-1 2.8 0 5.2 2.6 5.2 6.7 0 4.6-3 7.8-6.5 7.8-1.2 0-2.1-.3-2.8-.7-.7.4-1.6.7-2.8.7Z"/>
+        <path d="M12 6.8c.2-1.8 1.4-3.3 3.2-3.8.3 1.9-.9 3.6-3.2 4"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="panel">
+    <div class="top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#pear"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <strong><span class="brand-name">pearmac</span><span class="brand-sub">services</span></strong>
+          <small>Uniforme técnico</small>
+        </div>
+      </div>
+      <span class="tag">Propuesta de diseño</span>
+    </div>
+
+    <div class="heading">
+      <h1>Polo de <em>servicio</em>.</h1>
+      <p class="intro">Polo grafito con el logo de pearmacservices en el pecho y el letrero completo en la espalda, pensado para verse profesional en cada visita.</p>
+    </div>
+
+    <div class="stage">
+      <figure class="shirt">
+        <div class="garment" aria-hidden="true">
+          <svg viewBox="0 0 460 520">
+            <defs>
+              <linearGradient id="fabricF" x1="0" y1="0" x2="0.85" y2="1">
+                <stop offset="0" stop-color="#333842"/>
+                <stop offset="0.45" stop-color="#1e2228"/>
+                <stop offset="1" stop-color="#0f1115"/>
+              </linearGradient>
+              <linearGradient id="collarF" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0" stop-color="#3a3f48"/>
+                <stop offset="1" stop-color="#191c21"/>
+              </linearGradient>
+            </defs>
+
+            <path d="M190 58 C168 60 150 68 136 82 L66 148 C54 162 56 180 70 188 L110 206 C118 210 122 208 126 200 L132 188 L110 470 C110 480 118 488 128 488 L332 488 C342 488 350 480 350 470 L328 188 L334 200 C338 208 342 210 350 206 L390 188 C404 180 406 162 394 148 L324 82 C310 68 292 60 270 58 Z" fill="url(#fabricF)"/>
+
+            <path d="M132 188 L110 470 C110 480 118 488 128 488 L230 488 L230 188 Z" fill="rgba(0,0,0,0.10)"/>
+            <path d="M328 188 L350 470 C350 480 342 488 332 488 L230 488 L230 188 Z" fill="rgba(255,255,255,0.035)"/>
+            <path d="M132 188 L110 470" stroke="rgba(0,0,0,0.35)" stroke-width="1.4" fill="none"/>
+            <path d="M328 188 L350 470" stroke="rgba(0,0,0,0.35)" stroke-width="1.4" fill="none"/>
+
+            <path d="M120 472 C180 478 280 478 340 472" stroke="rgba(255,255,255,0.06)" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>
+            <path d="M76 192 C90 204 104 210 116 209" stroke="rgba(255,255,255,0.05)" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>
+            <path d="M384 192 C370 204 356 210 344 209" stroke="rgba(255,255,255,0.05)" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>
+
+            <path d="M190 58 C202 108 258 108 270 58 Z" fill="#0a0b0d"/>
+
+            <path d="M176 56 C184 76 196 90 210 102 L230 124 L206 100 C190 86 176 70 170 56 Z" fill="url(#collarF)"/>
+            <path d="M284 56 C276 76 264 90 250 102 L230 124 L254 100 C270 86 284 70 290 56 Z" fill="url(#collarF)"/>
+            <path d="M176 56 C184 76 196 90 210 102" stroke="rgba(0,113,227,0.55)" stroke-width="1.5" fill="none"/>
+            <path d="M284 56 C276 76 264 90 250 102" stroke="rgba(0,113,227,0.55)" stroke-width="1.5" fill="none"/>
+
+            <rect x="217" y="96" width="26" height="92" rx="5" fill="#14171c" stroke="rgba(255,255,255,0.06)"/>
+            <path d="M230 100 L230 184" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <circle cx="230" cy="112" r="3.2" fill="#3b414a"/>
+            <circle cx="230" cy="140" r="3.2" fill="#3b414a"/>
+            <circle cx="230" cy="168" r="3.2" fill="#3b414a"/>
+
+            <g transform="translate(285 128)">
+              <rect x="-16" y="0" width="32" height="32" rx="10" fill="#f2b931"/>
+              <use href="#pear" x="-11" y="5" width="22" height="22" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="-0.2"><tspan x="0" y="48" fill="#ffffff">pearmac</tspan><tspan x="0" y="59" fill="#0071e3">services</tspan></text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><span class="dot"></span>Frente · Logo en pecho izquierdo</figcaption>
+      </figure>
+
+      <figure class="shirt">
+        <div class="garment" aria-hidden="true">
+          <svg viewBox="0 0 460 520">
+            <defs>
+              <linearGradient id="fabricB" x1="0" y1="0" x2="0.85" y2="1">
+                <stop offset="0" stop-color="#333842"/>
+                <stop offset="0.45" stop-color="#1e2228"/>
+                <stop offset="1" stop-color="#0f1115"/>
+              </linearGradient>
+              <linearGradient id="collarB" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0" stop-color="#3a3f48"/>
+                <stop offset="1" stop-color="#191c21"/>
+              </linearGradient>
+            </defs>
+
+            <path d="M190 58 C168 60 150 68 136 82 L66 148 C54 162 56 180 70 188 L110 206 C118 210 122 208 126 200 L132 188 L110 470 C110 480 118 488 128 488 L332 488 C342 488 350 480 350 470 L328 188 L334 200 C338 208 342 210 350 206 L390 188 C404 180 406 162 394 148 L324 82 C310 68 292 60 270 58 Z" fill="url(#fabricB)"/>
+
+            <path d="M132 188 L110 470 C110 480 118 488 128 488 L230 488 L230 188 Z" fill="rgba(0,0,0,0.10)"/>
+            <path d="M328 188 L350 470 C350 480 342 488 332 488 L230 488 L230 188 Z" fill="rgba(255,255,255,0.035)"/>
+            <path d="M132 188 L110 470" stroke="rgba(0,0,0,0.35)" stroke-width="1.4" fill="none"/>
+            <path d="M328 188 L350 470" stroke="rgba(0,0,0,0.35)" stroke-width="1.4" fill="none"/>
+
+            <path d="M120 472 C180 478 280 478 340 472" stroke="rgba(255,255,255,0.06)" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>
+
+            <path d="M230 92 L230 470" stroke="rgba(0,0,0,0.16)" stroke-width="1.2" fill="none"/>
+
+            <path d="M172 56 C188 74 208 82 230 82 C252 82 272 74 288 56 L296 68 C278 88 256 96 230 96 C204 96 182 88 164 68 Z" fill="url(#collarB)"/>
+            <path d="M172 56 C188 74 208 82 230 82 C252 82 272 74 288 56" stroke="rgba(0,113,227,0.55)" stroke-width="1.5" fill="none"/>
+
+            <rect x="202" y="170" width="56" height="56" rx="17" fill="#f2b931"/>
+            <use href="#pear" x="210" y="178" width="40" height="40" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <text text-anchor="middle" font-family="Inter, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5"><tspan x="230" y="296" fill="#ffffff">pearmac</tspan><tspan x="230" y="322" fill="#0071e3">services</tspan></text>
+            <text x="230" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="3.4" fill="#f2b931">SOPORTE TÉCNICO</text>
+          </svg>
+        </div>
+        <figcaption><span class="dot"></span>Espalda · Logo y letrero centrados</figcaption>
+      </figure>
+    </div>
+
+    <div class="specs">
+      <div class="swatches">
+        <span><i style="background:#1d1d1f"></i>Grafito</span>
+        <span><i style="background:#f2b931"></i>Mostaza</span>
+        <span><i style="background:#0071e3"></i>Azul</span>
+      </div>
+      <span class="spec-note">Color base grafito · Logo bordado en mostaza</span>
+    </div>
+  </div>
+</body>
+</html>
