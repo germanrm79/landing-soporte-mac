@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Promo dispositivos inteligentes · Cuadrado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1080px; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #1d1d1f;
+      background:
+        radial-gradient(900px 700px at 90% 6%, rgba(0,113,227,0.18), transparent 60%),
+        radial-gradient(700px 600px at 4% 98%, rgba(0,113,227,0.10), transparent 60%),
+        linear-gradient(135deg, #eef1f5 0%, #f7f8fa 45%, #ffffff 100%);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .panel {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 44px;
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+      padding: 64px 64px 56px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .panel::after {
+      content: "";
+      position: absolute;
+      right: -180px; bottom: -180px;
+      width: 540px; height: 540px;
+      background: radial-gradient(circle, rgba(0,113,227,0.12), transparent 70%);
+      border-radius: 50%;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-icon {
+      width: 58px; height: 58px;
+      display: grid; place-items: center;
+      background: #1d1d1f; color: #fff;
+      border-radius: 17px;
+    }
+    .brand-icon svg { width: 34px; height: 34px; }
+    .brand-text { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-text span { color: #0071e3; }
+    .tag {
+      font-size: 19px; font-weight: 600; letter-spacing: 0.02em;
+      color: #0071e3; background: rgba(0,113,227,0.10);
+      padding: 12px 24px; border-radius: 999px;
+    }
+    .content {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 555px 1fr;
+      gap: 30px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      margin-top: 28px;
+    }
+    .eyebrow {
+      font-size: 20px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #0071e3;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: 84px; line-height: 0.98; font-weight: 800;
+      letter-spacing: -0.045em; margin-bottom: 26px;
+    }
+    h1 em { font-style: normal; color: #0071e3; }
+    .lead {
+      font-size: 26px; line-height: 1.42; color: #6e6e73;
+      max-width: 520px; margin-bottom: 34px;
+    }
+    .features { display: flex; flex-direction: column; gap: 16px; }
+    .feature { display: flex; align-items: center; gap: 16px; font-size: 23px; font-weight: 500; }
+    .check {
+      width: 34px; height: 34px; flex: none;
+      border-radius: 50%; background: #0071e3;
+      display: grid; place-items: center; color: #fff;
+    }
+    .check svg { width: 18px; height: 18px; }
+    .devices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #f3f7fd, #e9f1fb);
+      border: 1px solid #dbe7f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #0071e3;
+    }
+    .tile svg { width: 66px; height: 66px; }
+    .tile span { font-size: 18px; font-weight: 600; color: #3a3a3c; }
+    .bottom {
+      display: flex; align-items: center; justify-content: flex-end;
+      margin-top: 34px; padding-top: 30px;
+      border-top: 1px solid #e6e7ea;
+      position: relative; z-index: 2;
+    }
+    .contact {
+      display: flex; align-items: center; gap: 14px;
+      background: #1d1d1f; color: #fff;
+      font-size: 23px; font-weight: 600;
+      padding: 20px 32px; border-radius: 999px;
+    }
+    .contact svg { width: 26px; height: 26px; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.5c-3.5 0-6.5-3.2-6.5-7.8 0-4.1 2.4-6.7 5.2-6.7 1.4 0 2.4.5 3.1 1 .7-.5 1.8-1 3.1-1 2.8 0 5.2 2.6 5.2 6.7 0 4.6-3 7.8-6.5 7.8-1.2 0-2.1-.3-2.8-.7-.7.4-1.6.7-2.8.7Z"/>
+            <path d="M12 6.8c.2-1.8 1.4-3.3 3.2-3.8.3 1.9-.9 3.6-3.2 4"/>
+          </svg>
+        </span>
+        <span class="brand-text">pearmac<span>services</span></span>
+      </div>
+      <span class="tag">Hogar inteligente</span>
+    </div>
+
+    <div class="content">
+      <div class="copy">
+        <p class="eyebrow">Dispositivos inteligentes</p>
+        <h1>Tu hogar, más <em>inteligente</em>.</h1>
+        <p class="lead">Configuramos luces, altavoces, enchufes y sensores para que se adapten a tu rutina.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            Revisión de compatibilidad
+          </div>
+          <div class="feature">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            Cuenta, red y vinculación
+          </div>
+          <div class="feature">
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            Rutinas y control por voz o app
+          </div>
+        </div>
+      </div>
+
+      <div class="devices" aria-hidden="true">
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6V16h5.6v-.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/><path d="M12 7v3"/></svg>
+          <span>Luces</span>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="4"/><circle cx="12" cy="9" r="2.5"/><path d="M9 17h6"/></svg>
+          <span>Altavoces</span>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg>
+          <span>Enchufes</span>
+        </div>
+        <div class="tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4"/><path d="M5 5a10 10 0 0 0 0 14M19 19a10 10 0 0 0 0-14"/></svg>
+          <span>Sensores</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        soporte@pearmacservices.com
+      </div>
+    </div>
+  </div>
+</body>
+</html>

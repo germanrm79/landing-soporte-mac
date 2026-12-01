@@ -35,7 +35,7 @@
   border-radius: 50%;
   border: 0;
   padding: 0;
-  background: rgba(29,29,31,0.28);
+  background: rgba(29, 29, 31, 0.28);
   cursor: pointer;
   transition: transform 0.2s, background 0.2s;
 }
