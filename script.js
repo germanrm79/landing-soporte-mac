@@ -26,29 +26,40 @@ if (toggle && menu) {
   });
 }
 
-// Contact form: compose mailto with the fields shown on each page
+// Contact form: format and open WhatsApp
+const WHATSAPP_NUMBER = '5213121142956';
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
 
 if (form) {
+  const setStatus = (message, kind) => {
+    if (!status) return;
+    status.textContent = message;
+    status.dataset.kind = kind;
+  };
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+
     const data = new FormData(form);
-    const fields = Array.from(form.elements).filter((el) => el.name && el.type !== 'hidden');
-    const body = fields.map((el) => {
-      const label = el.closest('label')?.querySelector('span')?.textContent.trim() || el.name;
-      const value = String(data.get(el.name) || '').trim();
-      return `${label}: ${value}`;
-    }).join('\n');
-
     const subject = form.dataset.subject || 'Consulta pearmacservices';
-    const to = 'soporte@pearmacservices.com';
-    const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const lines = [`*${subject}*`, ''];
 
-    window.location.href = mailto;
-    if (status) {
-      status.textContent = form.dataset.success || 'Se abrió tu cliente de correo con el mensaje listo para enviar.';
-    }
+    Array.from(form.elements).forEach((el) => {
+      if (!el.name || !el.name.trim() || el.disabled) return;
+      if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button') return;
+      const value = String(data.get(el.name) || '').trim();
+      if (!value) return;
+      const label = el.id ? form.querySelector(`label[for="${el.id}"]`) : null;
+      const name = label ? label.textContent.trim() : el.name;
+      lines.push(`*${name}:* ${value}`);
+    });
+
+    lines.push('', `Enviado desde: ${window.location.href}`);
+    const text = lines.join('\n');
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener');
+    setStatus(form.dataset.success || 'Abriendo WhatsApp con tu mensaje...', 'success');
     form.reset();
   });
 }

@@ -1,0 +1,58 @@
+PROMPT PARA CLAUDE — Workflow de n8n para procesar formularios de la landing y enviarlos por correo a contacto@pearmacservices.com
+====================================================================================================
+
+Actúa como experto en automatización con n8n. Necesito que diseñes y me entregues un workflow de n8n (agente) que reciba los envíos de los formularios de mi sitio web y me los envíe por correo a contacto@pearmacservices.com.
+
+CONTEXTO
+- Mi sitio es estático (HTML/CSS/JS, sin backend) y está alojado en GitHub Pages.
+- La marca es "pearmacservices".
+- Los formularios envían por JavaScript un fetch POST con Content-Type: application/json a la URL del webhook de n8n.
+- Hay 4 páginas y cada una tiene campos distintos:
+  1) index.html (consulta general): nombre, email, servicio (select), mensaje
+  2) pear-os.html (reactivación de MacBook): nombre, email, modelo, mensaje
+  3) dispositivos-inteligentes.html: nombre, email, dispositivos, mensaje
+  4) soporte-preventivo.html: nombre, email, equipo, mensaje
+- Todos incluyen además: asunto (string con el servicio), pagina (ruta de la página) y enviadoEn (timestamp ISO).
+
+SERVIDOR N8N
+- Mi instancia de n8n corre en local: http://localhost:5678/
+- Se levanta en Windows con PowerShell ejecutando "docker compose up -d" dentro de la carpeta J:\Docker\n8n
+- Ten en cuenta que, al ser local, el webhook será accesible en http://localhost:5678/webhook/... mientras el contenedor esté activo; explica qué hay que cambiar para producción (dominio público o túnel) y cómo probar en local.
+- Cuenta de acceso a la instancia local: germanrm79@gmail.com
+- Contraseña: <TU_PASSWORD> (consultar en el gestor de contraseñas; no guardar en el repo)
+
+EJEMPLO DE PAYLOAD QUE RECIBIRÁ EL WEBHOOK
+{
+  "nombre": "Ana López",
+  "email": "ana@ejemplo.com",
+  "servicio": "Configuración de dispositivos inteligentes",
+  "mensaje": "Quiero configurar 2 focos y un altavoz",
+  "asunto": "Configuración de dispositivos inteligentes",
+  "pagina": "/dispositivos-inteligentes.html",
+  "enviadoEn": "2026-01-15T18:30:00.000Z"
+}
+(En otras páginas puede venir "modelo", "dispositivos" o "equipo" en lugar de "servicio", y a veces no vendrá ninguno de esos campos.)
+
+LO QUE NECESITO QUE HAGAS
+1. Un Webhook node (método POST, path por ejemplo "landing-form") configurado para responder de inmediato con un JSON {"ok": true} (response mode: "Respond immediately" / código 200). Explica claramente la diferencia entre la URL de test y la de producción.
+2. Un nodo (Set o Code) que normalice la información: detecte cuál campo específico llegó (servicio/modelo/dispositivos/equipo), valide que nombre y email existan y sean válidos, y arme un texto legible.
+3. Un nodo de Email (Gmail o SMTP) que envíe a contacto@pearmacservices.com con:
+   - Asunto tipo: "Nuevo contacto – {asunto} – {nombre}"
+   - Cuerpo HTML con tabla o lista de todos los campos recibidos
+   - Reply-To = el email del usuario que llenó el formulario
+4. (Opcional) Un correo de confirmación automático al usuario que envió el formulario.
+5. Manejo de errores: si faltan datos requeridos, responde 400 con un JSON de error claro; si el envío de correo falla, regístralo y responde un mensaje controlado.
+6. Configuración de CORS en el Webhook para permitir el origen de mi sitio (p. ej. https://pearmacservices.com, el dominio de GitHub Pages y http://localhost para pruebas). Indica exactamente dónde se configura.
+7. Notas de seguridad: cómo evitar spam básico (honeypot, rate limit o validación), y buenas prácticas para no exponer credenciales (usar credenciales de n8n, nunca poner SMTP en el código del sitio).
+
+ENTREGABLES
+- Paso a paso de cómo construir el workflow en n8n, nodo por nodo, con la configuración de cada campo.
+- El JSON completo del workflow, listo para importar en n8n.
+- Instrucciones para configurar las credenciales (SMTP o Gmail) y cómo probar con curl y desde el navegador.
+- Dime exactamente qué URL de webhook debo poner en mi script.js (test y producción).
+- El formato exacto del JSON de respuesta que mi fetch debe esperar para mostrar "gracias" o un error.
+
+Restricciones:
+- Mantén el payload simple (JSON plano, sin archivos adjuntos).
+- No inventes credenciales; usa placeholders.
+- Explica todo en español y asume que sé poco de n8n.

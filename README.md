@@ -13,7 +13,7 @@ No hay build, framework ni dependencias. Todo se sirve tal cual desde la raíz d
 ├── dispositivos-inteligentes.html # Servicio: dispositivos inteligentes
 ├── 404.html                       # Página de error para GitHub Pages
 ├── styles.css                     # Estilos compartidos
-├── script.js                      # Menú móvil, carrusel y formularios mailto
+├── script.js                      # Menú móvil, carrusel y formularios WhatsApp
 ├── macbook-air.jpg                # Foto del carrusel
 ├── assets/                        # Capturas de Pear OS (webp)
 ├── .nojekyll                      # Desactiva el procesamiento de Jekyll
@@ -55,6 +55,6 @@ Si usas un dominio personalizado, agrégalo en **Settings → Pages → Custom d
 
 ## Notas
 
-- El formulario abre el cliente de correo mediante `mailto:`; no envía datos a un servidor.
+- El formulario abre WhatsApp (`wa.me`) con el mensaje prellenado; no envía datos a un servidor.
 - La única dependencia externa es Google Fonts.
 - Los precios están en MXN.

@@ -262,14 +262,13 @@
             </div>
           </div>
         </div>
-        <form class="contact-form" id="contact-form" data-subject="Configuración de dispositivos inteligentes" data-success="Se abrió tu cliente de correo con la solicitud lista para enviar.">
+        <form class="contact-form" id="contact-form" data-subject="Configuración de dispositivos inteligentes" data-success="WhatsApp se abrió con tu mensaje. Solo presiona enviar.">
+          <div class="hp-field" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <label>
             <span>Nombre</span>
             <input type="text" name="nombre" autocomplete="name" required placeholder="Tu nombre">
-          </label>
-          <label>
-            <span>Email</span>
-            <input type="email" name="email" autocomplete="email" required placeholder="tu@email.com">
           </label>
           <label>
             <span>Dispositivos a configurar</span>
@@ -279,8 +278,8 @@
             <span>¿Qué te gustaría controlar?</span>
             <textarea name="mensaje" rows="4" required placeholder="Luces, música, rutinas, sensores, etc."></textarea>
           </label>
-          <button type="submit" class="btn btn-full">Enviar solicitud</button>
-          <p class="form-note">Al enviar, se abrirá tu cliente de correo con el mensaje listo. No almacenamos tus datos en este sitio.</p>
+          <button type="submit" class="btn btn-full btn-whatsapp">Enviar por WhatsApp</button>
+          <p class="form-note">Al enviar, se abrirá WhatsApp con tu mensaje listo para enviarlo al +52 312 114 2956.</p>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>

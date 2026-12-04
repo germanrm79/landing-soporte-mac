@@ -595,6 +595,13 @@ button, input, textarea { font: inherit; }
 .contact-form .btn { margin-top: 0.5rem; padding: 0.95rem 1.5rem; font-size: 1rem; }
 .form-note { font-size: 0.75rem; color: var(--muted-2); margin: 1rem 0 0; text-align: center; line-height: 1.4; }
 .form-status { font-size: 0.88rem; color: var(--accent); margin: 0.75rem 0 0; text-align: center; min-height: 1.3em; }
+.form-status[data-kind="error"] { color: #c0392b; }
+.form-status[data-kind="pending"] { color: var(--muted); }
+.contact-form .btn:disabled { opacity: 0.65; cursor: wait; }
+
+.btn-whatsapp { background: #25d366; color: #fff; }
+.btn-whatsapp:hover { background: #1ebe57; box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Footer */
 .site-footer {

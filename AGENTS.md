@@ -29,7 +29,7 @@ Sitio estático en español para **pearmacservices**, con estética tipo Apple: 
 - `pear-os.html`: destino para volver a usar MacBooks descontinuadas mediante Pear OS (antes `index.html`). Carrusel, beneficios, compatibilidad, proceso, precio, FAQ y contacto. Asunto del formulario: `Reactivación de MacBook descontinuada con Pear OS`.
 - `dispositivos-inteligentes.html`: destino de configuración de altavoces, pantallas, luces, enchufes y sensores con Alexa o Google Home (antes `alexa.html`). Incluye la configuración inicial de Alexa (cuenta, altavoz y app) y precio desde $250 MXN/hora. Asunto: `Configuración de dispositivos inteligentes`.
 - `styles.css`: estilos compartidos por las tres páginas; variables CSS en `:root`, media queries a 1024px, 860px y 560px.
-- `script.js`: JavaScript vanilla compartido; menú móvil, formulario `mailto:`, carrusel y navegación entre secciones.
+- `script.js`: JavaScript vanilla compartido; menú móvil, formularios que abren WhatsApp con mensaje formateado, carrusel y navegación entre secciones.
 - `macbook-air.jpg`: foto principal del carrusel en `pear-os.html` (`width="1600" height="2400"`).
 - `assets/pear-desktop.webp`, `assets/pear-welcome.webp`, `assets/pear-appstore.webp`: capturas de Pear OS usadas en el carrusel.
 - `styles.tmp`: resto de edición con reglas del carrusel ya incorporadas en `styles.css`; no está referenciado por el HTML.
@@ -52,7 +52,7 @@ Sitio estático en español para **pearmacservices**, con estética tipo Apple: 
 
 - **Menú móvil:** `.nav-toggle` alterna la clase `open` en `#nav-menu` y actualiza `aria-expanded`/`aria-label`. Se cierra al hacer clic en un enlace o fuera del menú. Solo se muestra por debajo de 860px.
 - **Carrusel (solo `pear-os.html`):** cuatro slides con autoplay cada 3500 ms, puntos clicables con `aria-pressed`, transición de opacidad y cambio de `#hero-caption`. Se pausa con `mouseenter` y se reanuda con `mouseleave`.
-- **Formulario de contacto:** validación nativa HTML5. `script.js` arma el cuerpo del correo con los campos visibles del formulario (usa el texto del `<label>` como etiqueta), toma el asunto de `data-subject` y el mensaje de confirmación de `data-success`. Abre el cliente de correo y limpia el formulario. Dirección actual: `soporte@pearmacservices.com` (confirmar que es la real).
+- **Formulario de contacto:** validación nativa HTML5. `script.js` arma un mensaje con el asunto (`data-subject`) y los campos visibles del formulario (usa el texto del `<label>` como etiqueta), abre WhatsApp (`wa.me`) al número configurado con el texto prellenado y limpia el formulario. Mensaje de confirmación: `data-success`.
 - **Navegación de secciones:** botones flotantes prev/next calculan la sección visible con `offsetTop` y desplazamiento suave, desactivándose al inicio y al final. Incluye `main section` y `.site-footer`.
 
 ## Convenciones y notas para editar
@@ -77,7 +77,7 @@ Sitio estático en español para **pearmacservices**, con estética tipo Apple: 
 
 ## Pendientes / mejoras detectadas
 
-- Confirmar la dirección real de soporte usada en `script.js`.
+- Confirmar el número de WhatsApp usado en `script.js` (`WHATSAPP_NUMBER`).
 - Revisar con el usuario si los precios mostrados (MXN) son los definitivos.
 - Eliminar `styles.tmp` si no se necesita, para evitar duplicidad con `styles.css`.
 - Mejorar la accesibilidad del carrusel: control de pausa/reanudación y `aria-live` en el caption si se decide que debe anunciarse.
