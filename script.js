@@ -1,3 +1,48 @@
+// Theme (light / dark)
+const THEME_KEY = 'pearmac-theme';
+const themeButtons = document.querySelectorAll('.theme-toggle');
+const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+const applyTheme = (theme, persist) => {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+
+  themeButtons.forEach((button) => {
+    const dark = theme === 'dark';
+    const label = dark ? 'Activar modo claro' : 'Activar modo oscuro';
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+  });
+
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', theme === 'dark' ? '#0b0b0d' : '#ffffff');
+  }
+
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  }
+};
+
+applyTheme(currentTheme(), false);
+
+themeButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+  });
+});
+
+if (typeof themeMedia.addEventListener === 'function') {
+  themeMedia.addEventListener('change', (event) => {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (!saved) applyTheme(event.matches ? 'dark' : 'light', false);
+  });
+}
+
 // Mobile navigation
 const toggle = document.querySelector('.nav-toggle');
 const menu = document.getElementById('nav-menu');

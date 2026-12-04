@@ -55,6 +55,7 @@ Si usas un dominio personalizado, agrégalo en **Settings → Pages → Custom d
 
 ## Notas
 
+- El sitio incluye modo claro y oscuro. Por defecto sigue el tema del sistema y la elección manual se guarda en `localStorage` (`pearmac-theme`).
 - El formulario abre WhatsApp (`wa.me`) con el mensaje prellenado; no envía datos a un servidor.
 - La única dependencia externa es Google Fonts.
 - Los precios están en MXN.
