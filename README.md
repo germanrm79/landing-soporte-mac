@@ -1,6 +1,6 @@
 # pearmacservices
 
-Sitio estático en español para **pearmacservices**: reactivación de MacBooks descontinuadas con Pear OS y configuración de dispositivos inteligentes.
+Sitio estático en español para **pearmacservices**: reactivación de MacBooks descontinuadas con Pear OS, configuración de dispositivos inteligentes, soporte técnico preventivo y automatización con agentes de IA para consultorios.
 
 No hay build, framework ni dependencias. Todo se sirve tal cual desde la raíz del repositorio.
 
@@ -11,6 +11,8 @@ No hay build, framework ni dependencias. Todo se sirve tal cual desde la raíz d
 ├── index.html                     # Portada y formulario de consulta general
 ├── pear-os.html                   # Servicio: MacBooks descontinuadas con Pear OS
 ├── dispositivos-inteligentes.html # Servicio: dispositivos inteligentes
+├── soporte-preventivo.html        # Servicio: soporte técnico preventivo
+├── automatizacion-ia.html         # Servicio: agentes de IA para consultorios
 ├── 404.html                       # Página de error para GitHub Pages
 ├── styles.css                     # Estilos compartidos
 ├── script.js                      # Menú móvil, carrusel y formularios WhatsApp
